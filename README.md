@@ -4,9 +4,25 @@ I built DIAR so people can keep a journal on their phone without creating an acc
 
 **React Native · Expo · TypeScript**
 
+**[Try the diary preview](https://o5pratik.github.io/pratik-raj-cyber-portfolio/demos/diar/)** · [48-second walkthrough](https://o5pratik.github.io/pratik-raj-cyber-portfolio/media/diar.mp4) · [Automated checks](https://github.com/o5pratik/DIAR/actions/workflows/checks.yml)
+
+Edit a fictional entry, switch days and return to your note. This web preview uses the app’s date and entry logic in memory. The Android release includes local storage, biometric unlock and encrypted backup.
+
+<a href="https://o5pratik.github.io/pratik-raj-cyber-portfolio/demos/diar/"><img src="https://o5pratik.github.io/pratik-raj-cyber-portfolio/media/diar-1.png" alt="DIAR web preview with a sample entry and date controls" width="690"></a>
+
 [Android release](https://github.com/o5pratik/DIAR/releases/latest) · [Welcome screen](artifacts/emulator-welcome.png) · [Run locally](#run-from-source)
 
 ## How an entry moves through the app
+
+```mermaid
+flowchart LR
+    A[Date and editor] --> B[Diary storage]
+    C[Device key] --> B
+    B --> D[(Local entries)]
+    D --> E[Backup export]
+    F[Backup passphrase] --> E
+    E --> G[Encrypted file]
+```
 
 - **Write** — The [diary screen](src/screens/DiaryScreen.tsx) combines a date selector with the [entry editor](src/components/DiaryEditor.tsx).
 - **Save** — The [storage layer](src/storage/diaryStorage.ts) persists entries locally. [Device storage](src/storage/secureStorage.ts) holds the app key and PIN verifier.
@@ -23,6 +39,10 @@ DIAR saves entries only on your device. Export an encrypted backup from Settings
 ## Run from source
 
 Install Node.js 22.13 or newer and an Android or iOS development environment. Run `npm ci`, then `npm run android` or `npm run ios`. Run `npm run icons` to regenerate app icons.
+
+## Check the date and entry logic
+
+After `npm ci`, run `npm run typecheck` and `npm test`. The [eight tests](tests/diary.test.cjs) cover local midnight, leap days, daylight saving, entry isolation and invalid imports. [CI](.github/workflows/checks.yml) runs them in the Kolkata and New York time zones. Testing biometric unlock and backup recovery still requires a device or emulator.
 
 ## Privacy and storage
 
