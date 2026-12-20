@@ -1,6 +1,18 @@
-# DIAR
+# DIAR · Offline Android diary
 
-DIAR is a free, private diary for Android. No account, email, subscription, purchase, or internet connection is needed. The source also supports iOS builds, but an iOS installation package is not available yet.
+I built DIAR so people can keep a journal on their phone without creating an account. The Android app works offline, stores entries locally and lets the owner move them to another device with a passphrase-protected backup.
+
+**React Native · Expo · TypeScript**
+
+[Android release](https://github.com/o5pratik/DIAR/releases/latest) · [Welcome screen](artifacts/emulator-welcome.png) · [Run locally](#run-from-source)
+
+## How an entry moves through the app
+
+- **Write** — The [diary screen](src/screens/DiaryScreen.tsx) combines a date selector with the [entry editor](src/components/DiaryEditor.tsx).
+- **Save** — The [storage layer](src/storage/diaryStorage.ts) persists entries locally. [Device storage](src/storage/secureStorage.ts) holds the app key and PIN verifier.
+- **Move phones** — The [settings screen](src/screens/SettingsScreen.tsx) handles backup and restore. A separate passphrase protects the exported file.
+
+The source also supports iOS builds. Only the Android package is available for download.
 
 ## Download for Android
 
