@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "rootDir": "../src",
+    "outDir": "../.test-build",
+    "strict": true,
+    "types": [],
+    "noEmitOnError": true
+  },
+  "include": ["../src/models/DiaryEntry.ts", "../src/utils/dateUtils.ts"]
+}
